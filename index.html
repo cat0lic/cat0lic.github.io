@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labubu Collection • Официальный сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdf5e6 0%, #fae1d1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 40px rgba(255, 140, 120, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #a65a4a;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #ffd9c5;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #7a4d3e;
+            margin-bottom: 30px;
+            font-style: italic;
+            border-bottom: 2px dashed #ffb6a0;
+            padding-bottom: 20px;
+        }
+        
+        .labubu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .labubu-card {
+            background: white;
+            border-radius: 30px;
+            padding: 20px 15px;
+            width: 160px;
+            box-shadow: 0 15px 25px rgba(220, 120, 100, 0.15);
+            transition: transform 0.3s ease;
+            border: 2px solid #ffe1d4;
+        }
+        
+        .labubu-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffaa8c;
+        }
+        
+        .labubu-emoji {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+        
+        .labubu-name {
+            font-weight: bold;
+            color: #b45f4b;
+            font-size: 1.1rem;
+        }
+        
+        .labubu-desc {
+            font-size: 0.8rem;
+            color: #b48a7a;
+            margin-top: 5px;
+        }
+        
+        .construction {
+            background: #ffd9c5;
+            border-radius: 50px;
+            padding: 15px 25px;
+            margin: 30px 0 20px;
+            color: #7a4d3e;
+            font-weight: 500;
+            border: 2px solid #ffb59e;
+            display: inline-block;
+        }
+        
+        .construction span {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        .social-links {
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 12px;
+            color: #b45f4b;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: white;
+            border: 2px solid #ffd0bd;
+            transition: all 0.2s;
+        }
+        
+        .social-links a:hover {
+            background: #ffaa8c;
+            color: white;
+            border-color: #ffaa8c;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #ac7b68;
+            font-size: 0.9rem;
+        }
+        
+        .badge {
+            background: #a65a4a;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 2px solid #ffe1c6;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .labubu-card { width: 130px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">🎁 NEW COLLECTION 2025</div>
+        <h1>🐾 LABUBU</h1>
+        <div class="subtitle">The Monsters • Pop Mart</div>
+        
+        <!-- Милые карточки с куколками -->
+        <div class="labubu-grid">
+            <div class="labubu-card">
+                <div class="labubu-emoji">🐱</div>
+                <div class="labubu-name">Labubu Cat</div>
+                <div class="labubu-desc">Классическая</div>
+            </div>
+            <div class="labubu-card">
+                <div class="labubu-emoji">🌸</div>
+                <div class="labubu-name">Sakura Labubu</div>
+                <div class="labubu-desc">Весенний лимит</div>
+            </div>
+            <div class="labubu-card">
+                <div class="labubu-emoji">🍭</div>
+                <div class="labubu-name">Candy Labubu</div>
+                <div class="labubu-desc">Слаще мёда</div>
+            </div>
+            <div class="labubu-card">
+                <div class="labubu-emoji">🌟</div>
+                <div class="labubu-name">Glitter Labubu</div>
+                <div class="labubu-desc">Блестящая</div>
+            </div>
+        </div>
+        
+        <!-- Заглушка (самая важная часть) -->
+        <div class="construction">
+            <span>⏳</span> ✨ Сайт готовится к открытию! ✨ <span>⏳</span>
+        </div>
+        
+        <p style="color:#a7634e; max-width:500px; margin:0 auto 20px;">
+            Совсем скоро здесь появятся новые коллекции Labubu. 
+            Подписывайтесь, чтобы не пропустить старт продаж!
+        </p>
+        
+        <div class="social-links">
+            <a href="#">📷 Instagram</a>
+            <a href="#">📱 Telegram</a>
+            <a href="#">🎬 TikTok</a>
+        </div>
+        
+        <div class="footer">
+            © 2025 Labubu Russia • Official Fan Community
+        </div>
+    </div>
+</body>
+</html>
