@@ -1,208 +1,522 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Labubu Collection • Официальный сайт</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #fdf5e6 0%, #fae1d1 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 800px;
-            text-align: center;
-            background-color: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 40px;
-            padding: 40px 30px;
-            box-shadow: 0 25px 40px rgba(255, 140, 120, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.5);
-        }
-        
-        h1 {
-            font-size: 3.5rem;
-            color: #a65a4a;
-            margin-bottom: 20px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-shadow: 3px 3px 0 #ffd9c5;
-        }
-        
-        .subtitle {
-            font-size: 1.3rem;
-            color: #7a4d3e;
-            margin-bottom: 30px;
-            font-style: italic;
-            border-bottom: 2px dashed #ffb6a0;
-            padding-bottom: 20px;
-        }
-        
-        .labubu-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 25px;
-            margin: 40px 0;
-        }
-        
-        .labubu-card {
-            background: white;
-            border-radius: 30px;
-            padding: 20px 15px;
-            width: 160px;
-            box-shadow: 0 15px 25px rgba(220, 120, 100, 0.15);
-            transition: transform 0.3s ease;
-            border: 2px solid #ffe1d4;
-        }
-        
-        .labubu-card:hover {
-            transform: translateY(-10px);
-            border-color: #ffaa8c;
-        }
-        
-        .labubu-emoji {
-            font-size: 5rem;
-            margin-bottom: 10px;
-        }
-        
-        .labubu-name {
-            font-weight: bold;
-            color: #b45f4b;
-            font-size: 1.1rem;
-        }
-        
-        .labubu-desc {
-            font-size: 0.8rem;
-            color: #b48a7a;
-            margin-top: 5px;
-        }
-        
-        .construction {
-            background: #ffd9c5;
-            border-radius: 50px;
-            padding: 15px 25px;
-            margin: 30px 0 20px;
-            color: #7a4d3e;
-            font-weight: 500;
-            border: 2px solid #ffb59e;
-            display: inline-block;
-        }
-        
-        .construction span {
-            font-size: 1.5rem;
-            margin-right: 10px;
-            vertical-align: middle;
-        }
-        
-        .social-links {
-            margin-top: 30px;
-        }
-        
-        .social-links a {
-            display: inline-block;
-            margin: 0 12px;
-            color: #b45f4b;
-            text-decoration: none;
-            font-weight: 500;
-            padding: 8px 18px;
-            border-radius: 30px;
-            background: white;
-            border: 2px solid #ffd0bd;
-            transition: all 0.2s;
-        }
-        
-        .social-links a:hover {
-            background: #ffaa8c;
-            color: white;
-            border-color: #ffaa8c;
-        }
-        
-        .footer {
-            margin-top: 30px;
-            color: #ac7b68;
-            font-size: 0.9rem;
-        }
-        
-        .badge {
-            background: #a65a4a;
-            color: white;
-            padding: 6px 15px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            display: inline-block;
-            margin-bottom: 15px;
-            border: 2px solid #ffe1c6;
-        }
-        
-        @media (max-width: 600px) {
-            h1 { font-size: 2.5rem; }
-            .labubu-card { width: 130px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Типы баз данных и способы реализации | Полный гид по БД</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      color: #1e2a3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* контейнер */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* заголовок */
+    .header {
+      background: linear-gradient(135deg, #0b2b3f 0%, #1c4e6f 100%);
+      color: white;
+      padding: 48px 0 40px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 i {
+      background: rgba(255,255,255,0.2);
+      padding: 12px;
+      border-radius: 40px;
+      font-size: 1.8rem;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-top: 16px;
+      max-width: 720px;
+      font-weight: 400;
+    }
+
+    /* вкладки */
+    .tabs-wrapper {
+      margin-top: 40px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 12px 20px;
+      background: white;
+      border-bottom: 1px solid #e2edf2;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 24px;
+      border-radius: 48px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #2c4c6c;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tab-btn i {
+      font-size: 1.1rem;
+    }
+
+    .tab-btn:hover {
+      background: #e9f0f5;
+      color: #0f3b5c;
+    }
+
+    .tab-btn.active {
+      background: #1a5f8b;
+      color: white;
+      box-shadow: 0 4px 10px rgba(26,95,139,0.3);
+    }
+
+    /* контент вкладок */
+    .tab-content {
+      background: white;
+      border-radius: 0 0 28px 28px;
+      padding: 32px 28px;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-pane.active-pane {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* карточки и сетка внутри */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin: 28px 0 24px;
+    }
+
+    .info-card {
+      background: #f9fefd;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid #dcebf2;
+      transition: 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .info-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #134b6b;
+      border-left: 4px solid #2d8fc1;
+      padding-left: 16px;
+    }
+
+    .info-card ul, .info-card p {
+      margin-bottom: 12px;
+      color: #2c3e4e;
+    }
+
+    .info-card li {
+      margin-left: 20px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      background: #e1f0f7;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+      margin: 8px 4px 0 0;
+      color: #136b96;
+    }
+
+    .impl-list {
+      background: #f1f6f9;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px 0 0;
+    }
+
+    .impl-list h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f4c6b;
+    }
+
+    hr {
+      margin: 24px 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, #cde0e9, transparent);
+    }
+
+    .footer {
+      margin-top: 60px;
+      background: #e7f0f5;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 48px 48px 0 0;
+      font-size: 0.9rem;
+      color: #2c5a7a;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      .tab-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+      }
+      .tab-content {
+        padding: 24px 18px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="badge">🎁 NEW COLLECTION 2025</div>
-        <h1>🐾 LABUBU</h1>
-        <div class="subtitle">The Monsters • Pop Mart</div>        
+<header class="header">
+  <div class="container">
+    <h1>
+      <i class="fas fa-database"></i> 
+      Базы данных: типы & реализация
+    </h1>
+    <p>Исследуйте ключевые модели данных, их архитектуру и способы реализации — от классических реляционных до современных графовых и NoSQL-решений.</p>
+  </div>
+</header>
 
-        <div class="labubu-grid">
-            <div class="labubu-card">
-                <div class="labubu-emoji">🐱</div>
-                <div class="labubu-name">Labubu Cat</div>
-                <div class="labubu-desc">Классическая</div>
-            </div>
-            <div class="labubu-card">
-                <div class="labubu-emoji">🌸</div>
-                <div class="labubu-name">Sakura Labubu</div>
-                <div class="labubu-desc">Весенний лимит</div>
-            </div>
-            <div class="labubu-card">
-                <div class="labubu-emoji">🍭</div>
-                <div class="labubu-name">Candy Labubu</div>
-                <div class="labubu-desc">Слаще мёда</div>
-            </div>
-            <div class="labubu-card">
-                <div class="labubu-emoji">🌟</div>
-                <div class="labubu-name">Glitter Labubu</div>
-                <div class="labubu-desc">Блестящая</div>
-            </div>
-        </div>        
-      
-        <div class="construction">
-            <span>⏳</span> ✨ Сайт готовится к открытию! ✨ <span>⏳</span>
-        </div>
-        
-        <p style="color:#a7634e; max-width:500px; margin:0 auto 20px;">
-            Совсем скоро здесь появятся новые коллекции Labubu. 
-            Подписывайтесь, чтобы не пропустить старт продаж!
-        </p>
-        
-        <div class="social-links">
-            <a href="#">📷 Instagram</a>
-            <a href="#">📱 Telegram</a>
-            <a href="#">🎬 TikTok</a>
-        </div>
-        
-        <div class="footer">
-            © 2025 Labubu Russia • Official Fan Community
-        </div>
+<div class="container">
+  <div class="tabs-wrapper">
+    <div class="tabs" id="tabButtons">
+      <button class="tab-btn active" data-tab="relational"><i class="fas fa-table"></i> Реляционные</button>
+      <button class="tab-btn" data-tab="document"><i class="fas fa-file-alt"></i> Документные</button>
+      <button class="tab-btn" data-tab="keyvalue"><i class="fas fa-key"></i> Ключ-значение</button>
+      <button class="tab-btn" data-tab="column"><i class="fas fa-layer-group"></i> Колоночные</button>
+      <button class="tab-btn" data-tab="graph"><i class="fas fa-project-diagram"></i> Графовые</button>
+      <button class="tab-btn" data-tab="hierarchical"><i class="fas fa-sitemap"></i> Иерархич./Сетевые</button>
+      <button class="tab-btn" data-tab="object"><i class="fas fa-cube"></i> Объектные</button>
     </div>
+  </div>
+
+  <div class="tab-content">
+    <!-- Реляционные БД -->
+    <div class="tab-pane active-pane" id="relational">
+      <h2><i class="fas fa-database"></i> Реляционные базы данных (RDBMS)</h2>
+      <p>Данные организованы в виде таблиц (отношений) со строго заданной схемой. Связи между таблицами реализуются через внешние ключи. SQL — стандартный язык запросов. Обеспечивают ACID-транзакции и целостность.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fas fa-check-circle"></i> Примеры СУБД</h3>
+          <ul>
+            <li>PostgreSQL, MySQL, Oracle, Microsoft SQL Server, SQLite</li>
+          </ul>
+          <h3><i class="fas fa-chart-line"></i> Особенности</h3>
+          <ul>
+            <li>Строгая схема (DDL)</li>
+            <li>Поддержка JOIN, индексов, представлений</li>
+            <li>Нормализация для устранения избыточности</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-microchip"></i> Способы реализации</h3>
+          <ul>
+            <li><strong>Хранение:</strong> B-деревья, кучи (heap), кластеризованные индексы.</li>
+            <li><strong>Обработка запросов:</strong> оптимизатор на основе статистики, конвейерные алгоритмы.</li>
+            <li><strong>Транзакции:</strong> MVCC (многоверсионность), двухфазная фиксация, WAL-журналирование.</li>
+            <li><strong>Язык:</strong> SQL + расширения (PL/pgSQL, T-SQL).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-cogs"></i> Ключевые механизмы реализации</h4>
+        <p>СУБД используют буферный кэш, планировщик запросов, синхронизацию блокировок (row-level locking) и контроль конкурентности. Современные решения (PostgreSQL) реализуют параллельное выполнение запросов, секционирование и репликацию master-slave / multi-master.</p>
+        <span class="badge">ACID</span>
+        <span class="badge">SQL:1999+</span>
+        <span class="badge">Индексы B-Tree / Hash</span>
+      </div>
+    </div>
+
+    <!-- Документоориентированные (NoSQL) -->
+    <div class="tab-pane" id="document">
+      <h2><i class="fas fa-file-alt"></i> Документоориентированные БД</h2>
+      <p>Хранят данные в виде полуструктурированных документов (JSON, BSON, XML). Схема гибкая, каждая запись может иметь свой набор полей. Отлично подходят для иерархических данных и быстрого прототипирования.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fas fa-code-branch"></i> Популярные системы</h3>
+          <ul><li>MongoDB, Couchbase, Firestore, Amazon DocumentDB</li></ul>
+          <h3><i class="fas fa-bolt"></i> Сильные стороны</h3>
+          <ul><li>Горизонтальное масштабирование (sharding)</li><li>Высокая скорость записи/чтения</li><li>Естественное отображение на объекты ООП</li></ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-cogs"></i> Способы реализации</h3>
+          <ul>
+            <li>Формат хранения: BSON (MongoDB) или плоские файлы с индексами.</li>
+            <li>Индексация: вторичные индексы, полнотекстовый поиск, geospatial.</li>
+            <li>Шардирование по ключу документа, автоматическая балансировка.</li>
+            <li>Язык запросов: API-запросы (JSON), агрегационные конвейеры.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-database"></i> Архитектурные особенности</h4>
+        <p>Документные БД используют LSM-деревья или MMAP для эффективной работы. Реализуют eventual consistency (в конфигурациях с репликами) либо сильную согласованность. MongoDB использует движок WiredTiger с поддержкой транзакций на нескольких документах.</p>
+        <span class="badge">Гибкая схема</span>
+        <span class="badge">MapReduce</span>
+        <span class="badge">Агрегации</span>
+      </div>
+    </div>
+
+    <!-- Ключ-значение -->
+    <div class="tab-pane" id="keyvalue">
+      <h2><i class="fas fa-key"></i> Key-Value хранилища</h2>
+      <p>Простейшая модель: ассоциативный массив (хэш-таблица). Значение — непрозрачный набор байт (строки, объекты). Минимальная задержка, высокая производительность. Идеальны для кэшей, сессий, очередей.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fas fa-tachometer-alt"></i> Известные решения</h3>
+          <ul><li>Redis, Memcached, Amazon DynamoDB (режим KV), Riak, etcd.</li></ul>
+          <h3><i class="fas fa-chart-simple"></i> Применение</h3>
+          <ul><li>Кэширование, управление сессиями, счётчики, рейтинги, pub/sub.</li></ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-microchip"></i> Способы реализации</h3>
+          <ul>
+            <li>In-memory с persistence (Redis: RDB, AOF).</li>
+            <li>Хэш-индексы, LSM-деревья (RocksDB, LevelDB).</li>
+            <li>Распределённые реализации: consistent hashing, gossip-протоколы.</li>
+            <li>Поддержка TTL (время жизни ключа), атомарные операции инкремента.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-plug"></i> Ключевые техники реализации</h4>
+        <p>Для персистентности используют write-ahead log и периодические снэпшоты. В кластерах (Dynamo, Riak) реализуются векторные часы для разрешения конфликтов, репликация N=3, Quorum-алгоритмы. Redis поддерживает Lua-скрипты и модули для расширения.</p>
+        <span class="badge">O(1) чтение</span>
+        <span class="badge">Горизонт. масштаб.</span>
+      </div>
+    </div>
+
+    <!-- Колоночные БД -->
+    <div class="tab-pane" id="column">
+      <h2><i class="fas fa-layer-group"></i> Колоночные (Column-Family) БД</h2>
+      <p>Хранят данные по столбцам, а не по строкам. Оптимизированы для аналитических запросов и агрегаций на больших объёмах. Позволяют сжимать однородные данные и достигать высокой производительности чтения выбранных атрибутов.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fab fa-cassandra"></i> Примеры</h3>
+          <ul><li>Apache Cassandra, HBase, Google BigTable, ClickHouse (гибрид)</li></ul>
+          <h3><i class="fas fa-chart-column"></i> Характеристики</h3>
+          <ul><li>Высокая плотность сжатия</li><li>Эффективные сканирования подмножества колонок</li><li>Семейства столбцов (динамические колонки)</li></ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-cogs"></i> Способы реализации</h3>
+          <ul>
+            <li>SSTable + MemTable (LSM-деревья) для Cassandra/HBase.</li>
+            <li>Распределённое хранение на HDFS / собственные файлы.</li>
+            <li>Партиционирование по ключу строки + кластеризация столбцов.</li>
+            <li>Тюнинг компрессии (ZSTD, LZ4, Snappy).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-chart-pie"></i> Архитектура и особенности</h4>
+        <p>Cassandra использует consistent hashing (кольцо) и gossip для обнаружения узлов, tunable consistency. ClickHouse для аналитики реализует векторные вычисления и колоночные сжатые части. Такие БД отлично подходят для IoT, временных рядов и OLAP-кубов.</p>
+        <span class="badge">Высокое сжатие</span>
+        <span class="badge">OLAP-дружелюбные</span>
+      </div>
+    </div>
+
+    <!-- Графовые БД -->
+    <div class="tab-pane" id="graph">
+      <h2><i class="fas fa-project-diagram"></i> Графовые базы данных</h2>
+      <p>Моделируют связи между сущностями как граф: вершины (узлы) и рёбра (отношения). Оптимальны для социальных сетей, рекомендательных систем, сетевой аналитики, поиска путей.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fas fa-share-alt"></i> Известные реализации</h3>
+          <ul><li>Neo4j, Amazon Neptune, ArangoDB, JanusGraph, TigerGraph.</li></ul>
+          <h3><i class="fas fa-link"></i> Ключевые концепции</h3>
+          <ul><li>Рёбра могут быть направленными/ненаправленными и иметь свойства.</li><li>Индексы на вершинах и рёбрах для быстрых обходов.</li></ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-cogs"></i> Способы реализации</h3>
+          <ul>
+            <li>Нативное хранение графа (Neo4j: "store files" для узлов/отношений).</li>
+            <li>Алгоритмы обхода: BFS, DFS с оптимизацией индексов (adjacency lists).</li>
+            <li>Распределённые решения: JanusGraph поверх Bigtable/Cassandra.</li>
+            <li>Языки запросов: Cypher, Gremlin, GraphQL (интеграции).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-code-branch"></i> Инжиниринг графовых БД</h4>
+        <p>Индексно-свободные соединения (index-free adjacency) — каждая вершина ссылается на смежные, что даёт O(1) доступ. Neo4j использует кэш страниц и транзакции ACID. В распределённых системах — секционирование графа и балансировка.</p>
+        <span class="badge">Анализ связей</span>
+        <span class="badge">Pathfinding</span>
+      </div>
+    </div>
+
+    <!-- Иерархические и сетевые БД -->
+    <div class="tab-pane" id="hierarchical">
+      <h2><i class="fas fa-sitemap"></i> Иерархические и сетевые БД</h2>
+      <p>Исторические модели: иерархическая (дерево «предок-потомок»), сетевая (записи с множественными связями — граф произвольной структуры). Заложили основы многих современных концепций.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fas fa-tree"></i> Иерархические СУБД</h3>
+          <ul><li>IBM IMS, Windows Registry, XML-базы (BaseX).</li></ul>
+          <h3>Сетевые</h3>
+          <ul><li>CODASYL (IDMS, Integrated Data Store).</li></ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-cogs"></i> Способы реализации</h3>
+          <ul>
+            <li>Иерархические: физические указатели от родителя к потомкам (наборы).</li>
+            <li>Сетевые: записи и наборы (set) с двунаправленными связями (owner-member).</li>
+            <li>Языки: DL/I (иерархический), DML сетевых моделей.</li>
+            <li>Навигационный доступ (программист управляет курсорами).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-history"></i> Современное наследие</h4>
+        <p>Хотя эти системы уступили место реляционным, их идеи повлияли на XML-БД, файловые системы и графовые модели. Реализации основаны на предварительно определённых физических ссылках и иерархических путях. Используются в специфических legacy-системах.</p>
+        <span class="badge">Физическая навигация</span>
+        <span class="badge">Древовидная модель</span>
+      </div>
+    </div>
+
+    <!-- Объектно-ориентированные БД -->
+    <div class="tab-pane" id="object">
+      <h2><i class="fas fa-cube"></i> Объектно-ориентированные БД (OODBMS)</h2>
+      <p>Интегрируют концепции ООП в СУБД: объекты, классы, наследование, полиморфизм. Позволяют хранить сложные структуры без ORM-отображения. Поддерживают ссылки между объектами напрямую.</p>
+      <div class="grid-2col">
+        <div class="info-card">
+          <h3><i class="fas fa-cubes"></i> Примеры</h3>
+          <ul><li>ObjectDB, db4o, Versant Object Database, ZODB (Python).</li></ul>
+          <h3><i class="fas fa-gem"></i> Преимущества</h3>
+          <ul><li>Естественная работа с объектами ЯП</li><li>Отсутствие несоответствия импедансов</li><li>Поддержка сложных типов, коллекций</li></ul>
+        </div>
+        <div class="info-card">
+          <h3><i class="fas fa-cogs"></i> Способы реализации</h3>
+          <ul>
+            <li>Сохранение объектов с идентификаторами (OID).</li>
+            <li>Поддержка наследования через дескрипторы классов.</li>
+            <li>Механизмы сборки мусора, кэширование объектов.</li>
+            <li>Языки запросов: OQL (Object Query Language).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="impl-list">
+        <h4><i class="fas fa-brain"></i> Ключевые аспекты реализации</h4>
+        <p>OODBMS используют страничную модель с отображением объект-кортеж, но сохраняют идентичность и навигационные ссылки. Транзакции обычно работают на уровне объектов. db4o использует файл с B-деревьями для метаданных и индексов.</p>
+        <span class="badge">Прямая навигация</span>
+        <span class="badge">Наследование</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <i class="fas fa-database"></i> Типы БД и способы реализации — от транзакционных таблиц до распределённых NoSQL и графов. <br>
+    Современные системы комбинируют подходы (Polyglot persistence).
+  </div>
+</footer>
+
+<script>
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+
+  function switchTab(tabId) {
+    panes.forEach(pane => {
+      pane.classList.remove('active-pane');
+    });
+    const activePane = document.getElementById(tabId);
+    if (activePane) activePane.classList.add('active-pane');
+
+    tabButtons.forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-tab') === tabId) {
+        btn.classList.add('active');
+      }
+    });
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const tabId = btn.getAttribute('data-tab');
+      if (tabId) switchTab(tabId);
+    });
+  });
+
+
+  const currentActive = document.querySelector('.tab-pane.active-pane');
+  if (!currentActive) {
+    switchTab('relational');
+  } else {
+    const activeId = currentActive.getAttribute('id');
+    const activeBtn = document.querySelector(`.tab-btn[data-tab="${activeId}"]`);
+    if (activeBtn && !activeBtn.classList.contains('active')) {
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+      activeBtn.classList.add('active');
+    }
+  }
+</script>
 </body>
 </html>
